@@ -41,5 +41,11 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
-  "include": ["*.ts", "**/*.ts", "**/*.mts"]
+  "include": ["*.ts", "**/*.ts", "**/*.mts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "playwright-report",
+    "test-results",
+  ]
 }
