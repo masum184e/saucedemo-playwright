@@ -7,8 +7,12 @@ const {
 const { CheckoutOverviewPage } = require("../pages/checkout-overview.page");
 const { CheckoutCompletePage } = require("../pages/checkout-complete.page");
 
+const { Page } = require('@playwright/test');
+
+type Page = typeof Page;
+
 const test = base.extend({
-  inventoryPage: async ({ page }, use) => {
+  inventoryPage: async ({ page }: { page: Page }, use: any) => {
     const inventoryPage = new InventoryPage(page);
 
     await page.goto("/inventory.html");
@@ -16,19 +20,19 @@ const test = base.extend({
     await use(inventoryPage);
   },
 
-  cartPage: async ({ page }, use) => {
+  cartPage: async ({ page }: { page: Page }, use: any) => {
     await use(new CartPage(page));
   },
 
-  checkoutInformationPage: async ({ page }, use) => {
+  checkoutInformationPage: async ({ page }: { page: Page }, use: any) => {
     await use(new CheckoutInformationPage(page));
   },
 
-  checkoutOverviewPage: async ({ page }, use) => {
+  checkoutOverviewPage: async ({ page }: { page: Page }, use: any) => {
     await use(new CheckoutOverviewPage(page));
   },
 
-  checkoutCompletePage: async ({ page }, use) => {
+  checkoutCompletePage: async ({ page }: { page: Page }, use: any) => {
     await use(new CheckoutCompletePage(page));
   },
 });
