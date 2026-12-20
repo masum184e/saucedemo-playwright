@@ -19,7 +19,7 @@ class CheckoutOverviewPage {
     this.finishButton = page.locator('[data-test="finish"]');
   }
 
-  getOverviewItem(productName) {
+  getOverviewItem(productName: string) {
     return this.page.getByText(productName);
   }
 
