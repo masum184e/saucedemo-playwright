@@ -8,6 +8,8 @@ const { Page } = require('@playwright/test');
 type Page = typeof Page;
 type InventoryPageType = typeof InventoryPage;
 type CartPageType = typeof CartPage;
+type Products = typeof products;
+type Product = Products[keyof Products];
 
 test.describe("SauceDemo inventory", () => {
   test("@smoke logged in user can see the inventory page", async ({
@@ -18,7 +20,7 @@ test.describe("SauceDemo inventory", () => {
     await expect(inventoryPage.title).toBeVisible();
   });
 
-  for (const product of Object.values(products)) {
+  for (const product of Object.values(products) as Product[]) {
     test(`user can add ${product.name} to cart`, async ({ inventoryPage }: { inventoryPage: InventoryPageType }) => {
       await inventoryPage.addProductToCart(product.testId);
 
