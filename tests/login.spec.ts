@@ -2,6 +2,10 @@ const { test, expect } = require("@playwright/test");
 const { LoginPage } = require("../pages/login.page");
 const { InventoryPage } = require("../pages/inventory.page");
 const { users, invalidUsers } = require("../test-data/users");
+const { Page } = require('@playwright/test');
+
+type Page = typeof Page;
+type InventoryPage = typeof InventoryPage;
 
 test.use({
   storageState: {
@@ -11,21 +15,21 @@ test.use({
 });
 
 test.describe("SauceDemo login", () => {
-  let loginPage;
-  let inventoryPage;
+  let loginPage: Page;
+  let inventoryPage: InventoryPage;
 
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async ({ page }: { page: Page }) => {
     loginPage = new LoginPage(page);
     inventoryPage = new InventoryPage(page);
 
     await loginPage.open();
   });
 
-  test("user can open the SauceDemo login page", async ({ page }) => {
+  test("user can open the SauceDemo login page", async ({ page }: { page: Page }) => {
     await expect(page).toHaveTitle(/Swag Labs/);
   });
 
-  test("@smoke user can login with valid credentials", async ({ page }) => {
+  test("@smoke user can login with valid credentials", async ({ page }: { page: Page }) => {
     await loginPage.login(users.valid.username, users.valid.password);
 
     await expect(page).toHaveURL(/inventory/);
