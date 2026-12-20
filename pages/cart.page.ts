@@ -1,10 +1,18 @@
+const { Page, Locator } = require('@playwright/test');
+
+type Page = typeof Page;
+type Locator = typeof Locator;
+
 class CartPage {
-  constructor(page) {
+  page: Page;
+  checkoutButton: Locator;
+
+  constructor(page: Page) {
     this.page = page;
     this.checkoutButton = page.locator('[data-test="checkout"]');
   }
 
-  async removeProduct(productTestId) {
+  async removeProduct(productTestId: string) {
     await this.page.locator(`[data-test="remove-${productTestId}"]`).click();
   }
 
@@ -12,7 +20,7 @@ class CartPage {
     await this.checkoutButton.click();
   }
 
-  getCartItem(productName) {
+  getCartItem(productName: string) {
     return this.page.getByText(productName);
   }
 }

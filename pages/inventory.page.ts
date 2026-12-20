@@ -1,5 +1,18 @@
+const { Page, Locator } = require('@playwright/test');
+
+type Page = typeof Page;
+type Locator = typeof Locator;
+
 class InventoryPage {
-  constructor(page) {
+  page: Page;
+
+  title: Locator;
+  backpackAddToCartButton: Locator;
+  cartBadge: Locator;
+  cartLink: Locator;
+  bikeLightAddToCartButton: Locator;
+
+  constructor(page: Page) {
     this.page = page;
 
     this.title = page.getByText("Products");
@@ -25,7 +38,7 @@ class InventoryPage {
     await this.bikeLightAddToCartButton.click();
   }
 
-  async addProductToCart(productTestId) {
+  async addProductToCart(productTestId: string) {
     await this.page
       .locator(`[data-test="add-to-cart-${productTestId}"]`)
       .click();

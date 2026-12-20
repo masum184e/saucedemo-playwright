@@ -1,5 +1,18 @@
+const { Page, Locator } = require('@playwright/test');
+
+type Page = typeof Page;
+type Locator = typeof Locator;
+
 class CheckoutInformationPage {
-  constructor(page) {
+  page: Page;
+
+  firstNameInput: Locator;
+  lastNameInput: Locator;
+  postalCodeInput: Locator;
+  continueButton: Locator;
+  errorMessage: Locator;
+
+  constructor(page: Page) {
     this.page = page;
 
     this.firstNameInput = page.locator('[data-test="firstName"]');
@@ -9,7 +22,7 @@ class CheckoutInformationPage {
     this.errorMessage = page.locator('[data-test="error"]');
   }
 
-  async fillCustomerInformation(firstName, lastName, postalCode) {
+  async fillCustomerInformation(firstName: string, lastName: string, postalCode: string) {
     await this.firstNameInput.fill(firstName);
     await this.lastNameInput.fill(lastName);
     await this.postalCodeInput.fill(postalCode);
