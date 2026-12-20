@@ -1,3 +1,7 @@
+const { Page } = require('@playwright/test');
+
+type Page = typeof Page;
+
 class CheckoutOverviewPage {
   constructor(page) {
     this.page = page;
