@@ -11,7 +11,8 @@
     "test:regression": "playwright test --grep @regression",
     "test:chromium": "playwright test --project=chromium",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
