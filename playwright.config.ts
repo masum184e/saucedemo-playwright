@@ -15,7 +15,7 @@ module.exports = defineConfig({
   projects: [
     {
       name: "setup",
-      testMatch: /.*\.setup\.js/,
+      testMatch: /.*\.setup\.ts/,
     },
     {
       name: "chromium",
