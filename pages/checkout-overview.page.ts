@@ -1,9 +1,16 @@
-const { Page } = require('@playwright/test');
+const { Page, Locator } = require('@playwright/test');
 
 type Page = typeof Page;
+type Locator = typeof Locator;
 
 class CheckoutOverviewPage {
-  constructor(page) {
+  page: Page;
+  subtotalLabel: Locator;
+  taxLabel: Locator;
+  totalLabel: Locator;
+  finishButton: Locator;
+
+  constructor(page: Page) {
     this.page = page;
 
     this.subtotalLabel = page.locator('[data-test="subtotal-label"]');
