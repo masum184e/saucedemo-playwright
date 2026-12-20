@@ -1,17 +1,25 @@
 const { test, expect } = require("../fixtures/test-fixtures");
 const { products } = require("../test-data/products");
+const { InventoryPage } = require("../pages/inventory.page");
+const { CartPage } = require("../pages/cart.page");
+
+const { Page } = require('@playwright/test');
+
+type Page = typeof Page;
+type InventoryPageType = typeof InventoryPage;
+type CartPageType = typeof CartPage;
 
 test.describe("SauceDemo inventory", () => {
   test("@smoke logged in user can see the inventory page", async ({
     page,
     inventoryPage,
-  }) => {
+  }: { page: Page, inventoryPage: InventoryPageType }) => {
     await expect(page).toHaveURL(/inventory/);
     await expect(inventoryPage.title).toBeVisible();
   });
 
   for (const product of Object.values(products)) {
-    test(`user can add ${product.name} to cart`, async ({ inventoryPage }) => {
+    test(`user can add ${product.name} to cart`, async ({ inventoryPage }: { inventoryPage: InventoryPageType }) => {
       await inventoryPage.addProductToCart(product.testId);
 
       await expect(inventoryPage.cartBadge).toHaveText("1");
@@ -21,7 +29,7 @@ test.describe("SauceDemo inventory", () => {
   test("added backpack appears in the cart", async ({
     inventoryPage,
     cartPage,
-  }) => {
+  }: { inventoryPage: InventoryPageType, cartPage: CartPageType }) => {
     await inventoryPage.addProductToCart(products.backpack.testId);
     await inventoryPage.openCart();
 
@@ -31,7 +39,7 @@ test.describe("SauceDemo inventory", () => {
   test("user can remove backpack from the cart", async ({
     inventoryPage,
     cartPage,
-  }) => {
+  }: { inventoryPage: InventoryPageType, cartPage: CartPageType }) => {
     await inventoryPage.addProductToCart(products.backpack.testId);
     await inventoryPage.openCart();
 
@@ -48,7 +56,7 @@ test.describe("SauceDemo inventory", () => {
     page,
     inventoryPage,
     cartPage,
-  }) => {
+  }: { page: Page, inventoryPage: InventoryPageType, cartPage: CartPageType }) => {
     await inventoryPage.addProductToCart(products.backpack.testId);
     await inventoryPage.openCart();
 
