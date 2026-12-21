@@ -2,3 +2,16 @@
 name: selectors
 description: Use when choosing a locator for an element, writing or reviewing locators in a page object, or exploring the live app before any UI code.
 ---
+
+# Selectors
+
+## Critical
+
+- Priority order: `getByRole` > `getByLabel` > `getByPlaceholder` > `getByText` > `getByTestId`. Move to the next option only when the previous one is not feasible. One exception: a labelled form field takes `getByLabel('Email')` over `getByRole('textbox', { name: 'Email' })`.
+
+    ```typescript
+    // CORRECT
+    page.getByRole('button', { name: 'Submit' });
+    // WRONG
+    page.locator('.btn-primary');
+    ```
