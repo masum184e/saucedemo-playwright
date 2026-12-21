@@ -26,3 +26,4 @@ description: Use when adding an environment variable
    - Timeout, retries, workers → `playwright.config.ts`.
 2. Add the key to `.env.example` under its comment group, then to the local `.env.<name>` file.
 3. For a URL or infrastructure setting, add the property to `config/app.ts` or `config/util/util.ts` with its JSDoc line.
+4. Run with `ENVIRONMENT=<name> npx playwright test <file>`; a missing env file loads nothing and leaves every value `undefined`, so confirm the value before blaming the test.
