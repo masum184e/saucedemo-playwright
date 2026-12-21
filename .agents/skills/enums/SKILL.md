@@ -20,3 +20,15 @@ description: Use when adding or extending a constant
 - Any app-defined string used in more than one place (endpoint path, UI message, role, route, storage-state path) lives in an enum and is imported; `ApiEndpoints` members are the only source of endpoint paths.
 - App-specific enums in `enums/{area}/*.ts`, cross-app constants in `enums/util/*.ts`; extend an existing enum before creating a file, never a new top-level folder.
 - Every enum declaration carries a JSDoc line naming what it groups.
+
+
+## Procedure
+
+1. Classify the value; `ls enums/` resolves `{area}`. URLs and credentials go to `config`, curated test inputs to `data-strategy`, Playwright tuning to `playwright.config.ts`.
+
+    | Value                                    | Home                                                                                            |
+    | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+    | Endpoint path, route, storage-state path | `enums/{area}/*` (`ApiEndpoints`, `AppRoutes`, `StorageStatePaths` in `enums/app/app.ts`)       |
+    | UI message (error, success, validation)  | `enums/{area}/*` (`Messages`), text captured live                                               |
+    | Role or permission name                  | `enums/util/*` (`Roles` in `enums/util/roles.ts`)                                               |
+    | HTTP status code in an assertion         | inline literal, `expect(status).toBe(200)`: the sanctioned carve-out from the magic-number rule |
