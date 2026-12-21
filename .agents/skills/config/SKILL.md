@@ -24,3 +24,4 @@ description: Use when adding an environment variable
    - URL or infrastructure setting → env var (plus a config property).
    - Credential → env var only.
    - Timeout, retries, workers → `playwright.config.ts`.
+2. Add the key to `.env.example` under its comment group, then to the local `.env.<name>` file.
