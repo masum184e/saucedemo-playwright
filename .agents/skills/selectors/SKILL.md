@@ -15,3 +15,4 @@ description: Use when choosing a locator for an element, writing or reviewing lo
     // WRONG
     page.locator('.btn-primary');
     ```
+- Never XPath (`page.locator('//...')`, `'xpath=...'`). When no semantic option fits, ask for a test id and use `getByTestId`.
