@@ -33,3 +33,4 @@ description: Use when adding or extending a constant
     | Role or permission name                  | `enums/util/*` (`Roles` in `enums/util/roles.ts`)                                               |
     | HTTP status code in an assertion         | inline literal, `expect(status).toBe(200)`: the sanctioned carve-out from the magic-number rule |
 2. Extend the enum that already groups the value; a new domain gets `enums/{area}/<domain>.ts` with its own JSDoc line.
+3. Run `npx tsc --noEmit`, `npm run lint` and the consuming tests.
