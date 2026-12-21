@@ -14,3 +14,4 @@ description: Use when adding an environment variable
   baseUrl: 'https://api.example.com',
   ```
 - Every env var the scaffold reads is declared in `.env.example` with a safe placeholder (no real domain, token or password); 
+- A config property exists only for a URL or infrastructure setting worth a documented surface: app values in `config/app.ts`, utility services in `config/util/util.ts`, each with a JSDoc line naming its env var; credentials stay env-only.
