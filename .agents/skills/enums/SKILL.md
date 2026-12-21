@@ -17,3 +17,4 @@ description: Use when adding or extending a constant
     // WRONG
     export const API_ENDPOINTS = { login: '/users/Login' } as const;
     ```
+- Any app-defined string used in more than one place (endpoint path, UI message, role, route, storage-state path) lives in an enum and is imported; `ApiEndpoints` members are the only source of endpoint paths.
