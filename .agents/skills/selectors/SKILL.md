@@ -16,3 +16,4 @@ description: Use when choosing a locator for an element, writing or reviewing lo
     page.locator('.btn-primary');
     ```
 - Never XPath (`page.locator('//...')`, `'xpath=...'`). When no semantic option fits, ask for a test id and use `getByTestId`.
+- Strings inside `getByText(...)` come from `enums/{area}/*` (`Messages.LOGIN_ERROR`); the text is captured from the live app, never guessed (`enums`).
