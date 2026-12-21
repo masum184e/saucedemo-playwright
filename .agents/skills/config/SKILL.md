@@ -13,3 +13,4 @@ description: Use when adding an environment variable
   // WRONG
   baseUrl: 'https://api.example.com',
   ```
+- Every env var the scaffold reads is declared in `.env.example` with a safe placeholder (no real domain, token or password); 
