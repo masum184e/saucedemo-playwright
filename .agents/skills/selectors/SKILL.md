@@ -22,4 +22,5 @@ description: Use when choosing a locator for an element, writing or reviewing lo
 
 ## Procedure
 
-1. Read the URL: `grep '^APP_URL' env/.env.${ENVIRONMENT:-dev}`. No env file → ask the human for the URL.i`.
+1. Read the URL: `grep '^APP_URL' env/.env.${ENVIRONMENT:-dev}`. No env file → ask the human for the URL.
+2. `playwright-cli open <APP_URL>`, then `playwright-cli snapshot`; commands in `playwright-cli`.
