@@ -17,3 +17,4 @@ description: Use when choosing a locator for an element, writing or reviewing lo
     ```
 - Never XPath (`page.locator('//...')`, `'xpath=...'`). When no semantic option fits, ask for a test id and use `getByTestId`.
 - Strings inside `getByText(...)` come from `enums/{area}/*` (`Messages.LOGIN_ERROR`); the text is captured from the live app, never guessed (`enums`).
+- Every page object for a form or CRUD screen has feedback selectors: success, error, field validation, and toast, loading or empty state where the app shows them.
