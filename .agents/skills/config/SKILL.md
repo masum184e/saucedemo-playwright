@@ -17,3 +17,10 @@ description: Use when adding an environment variable
 - A config property exists only for a URL or infrastructure setting worth a documented surface: app values in `config/app.ts`, utility services in `config/util/util.ts`, each with a JSDoc line naming its env var; credentials stay env-only.
 - Only `.env.example` is tracked; a real env file is never committed.
 - `ENVIRONMENT` and `CI` are shell variables, never written to an env file.
+
+## Procedure
+
+1. Classify the value:
+   - URL or infrastructure setting → env var (plus a config property).
+   - Credential → env var only.
+   - Timeout, retries, workers → `playwright.config.ts`.
