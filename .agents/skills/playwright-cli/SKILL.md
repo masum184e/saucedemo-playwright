@@ -65,3 +65,13 @@ playwright-cli dialog-dismiss
 playwright-cli resize 1920 1080
 playwright-cli close
 ```
+
+### Save as
+
+```bash
+playwright-cli screenshot
+playwright-cli screenshot e5
+playwright-cli screenshot --filename=page.png
+playwright-cli screenshot --hires
+playwright-cli pdf --filename=page.pdf
+```
