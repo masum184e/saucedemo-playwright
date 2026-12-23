@@ -37,6 +37,7 @@ description: Use when choosing a locator for an element, writing or reviewing lo
 
 ## References
 
+- `references/exploration-workflow.md`: what to observe at each state and the stop-and-notify protocol when the app is unreachable.
 - `references/locator-choice.md`: correct form per tier, exact and scoped matches, the CSS exception, multi-match and "stale" symptoms, elements with no accessible name.
 - `references/feedback-selectors.md`: the feedback types to capture and the locator for each.
 
