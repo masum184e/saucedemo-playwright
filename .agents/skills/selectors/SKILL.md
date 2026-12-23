@@ -22,6 +22,7 @@ description: Use when choosing a locator for an element, writing or reviewing lo
     // eslint-disable-next-line playwright/no-raw-locators -- vendor grid: no role, name or test id
     page.getByRole('region', { name: 'Orders' }).locator('[data-row-id]');
     ```
+- Exploration with `playwright-cli` is mandatory before any selector is written. No guessing from wireframes, docs or screenshots. If the app cannot be reached or auth fails, stop and notify the human; never ship placeholder locators.
 - Strings inside `getByText(...)` come from `enums/{area}/*` (`Messages.LOGIN_ERROR`); the text is captured from the live app, never guessed (`enums`).
 - Every page object for a form or CRUD screen has feedback selectors: success, error, field validation, and toast, loading or empty state where the app shows them.
 
