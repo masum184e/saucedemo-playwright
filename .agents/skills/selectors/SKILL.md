@@ -16,6 +16,12 @@ description: Use when choosing a locator for an element, writing or reviewing lo
     page.locator('.btn-primary');
     ```
 - Never XPath (`page.locator('//...')`, `'xpath=...'`). When no semantic option fits, ask for a test id and use `getByTestId`.
+- A CSS locator is an exception, not a tier: it ships only after the human confirms the app cannot take a test id, with the reason on the line (`references/locator-choice.md`).
+
+    ```typescript
+    // eslint-disable-next-line playwright/no-raw-locators -- vendor grid: no role, name or test id
+    page.getByRole('region', { name: 'Orders' }).locator('[data-row-id]');
+    ```
 - Strings inside `getByText(...)` come from `enums/{area}/*` (`Messages.LOGIN_ERROR`); the text is captured from the live app, never guessed (`enums`).
 - Every page object for a form or CRUD screen has feedback selectors: success, error, field validation, and toast, loading or empty state where the app shows them.
 
