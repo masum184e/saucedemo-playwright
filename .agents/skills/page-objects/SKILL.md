@@ -9,3 +9,16 @@ description: Use when creating a page object or component under pages/**, adding
 
 - Explore the live page with `playwright-cli` before writing any locator (`selectors`). If the app is unreachable, stop and say so; never ship placeholder locators.
 - Locators are `get` accessors returning `Locator`. The constructor is `constructor(private readonly page: Page)`. Imports come from `@playwright/test`, never from `fixtures/pom/test-options.ts`.
+- JSDoc is **Forbidden** on locator getters and on any method returning a `Locator`. JSDoc with `@param` and `@returns` is required on every action and verification method.
+
+    ```typescript
+    // CORRECT
+    get submitButton(): Locator {
+        return this.page.getByRole('button', { name: 'Submit' });
+    }
+    // WRONG
+    /** The submit button. */
+    get submitButton(): Locator {
+        return this.page.getByRole('button', { name: 'Submit' });
+    }
+    ```
