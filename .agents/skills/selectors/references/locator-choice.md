@@ -23,3 +23,7 @@ page.getByTestId('nav-menu');
 ```
 
 The scaffold reads test ids from `data-test` (`testIdAttribute` in `playwright.config.ts`).
+
+## Labelled field: `getByLabel` over `getByRole('textbox')`
+
+An input with an associated label is located with `getByLabel('Email')`. It reads as the user sees the field and survives a role change (a `textbox` that becomes a `combobox`). Reserve `getByRole('textbox', { name })` for inputs without a label.
