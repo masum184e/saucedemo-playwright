@@ -23,3 +23,4 @@ description: Use when creating a page object or component under pages/**, adding
     }
     ```
 - A page object for a form or CRUD screen has three groups: interactive locators, feedback locators (success, error, field validation), action methods. Feedback locators are not optional; `selectors` lists what to capture.
+- Strings inside `getByText(...)` come from `enums/{area}/*` (`Messages.LOGIN_ERROR`), never literals.
