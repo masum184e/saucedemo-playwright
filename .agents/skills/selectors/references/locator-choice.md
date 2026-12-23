@@ -17,4 +17,9 @@ page.getByPlaceholder('Search...');
 
 // 4. getByText: static text and messages, value from an enum
 page.getByText(Messages.LOGIN_ERROR);
+
+// 5. getByTestId: when nothing semantic identifies the element
+page.getByTestId('nav-menu');
 ```
+
+The scaffold reads test ids from `data-test` (`testIdAttribute` in `playwright.config.ts`).
