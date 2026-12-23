@@ -32,4 +32,5 @@ description: Use when creating a page object or component under pages/**, adding
 1. Explore the page with `playwright-cli` per `selectors`; record each element's role, accessible name, label or test id, and the exact text of every feedback message.
 2. A message or route that has no enum member yet is added per `enums` before the class is written.
 3. Register: import the class, add it to `FrameworkFixtures`, add the fixture body, each shaped like the `appPage` entries in `fixtures/pom/page-object-fixture.ts`. No `mergeTests` change.
+4. Run `npm run lint`; write or update the spec per `test-standards` and run it.
 
