@@ -15,3 +15,5 @@ playwright-cli snapshot
 - Buttons and links: submit, cancel, create, edit, delete, navigation, tabs.
 - Feedback: success banners, error messages, per-field validation text, toasts, spinners, empty states.
 - Dynamic content: modals, expanded sections, rows added after an action.
+
+Submit each form with valid and with invalid input and run each CRUD action, so the real success, error and validation messages render. Copy the text exactly; it becomes an enum member (`enums`).
