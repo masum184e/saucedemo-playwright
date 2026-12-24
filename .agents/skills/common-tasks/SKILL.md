@@ -11,4 +11,5 @@ description: Use when the user wants a prompt template ("give me a prompt for X"
 
 ## References
 
+- `references/verification-checklist.md`: after every generated artifact.
 - `references/templates/components.md`: reusable component.
