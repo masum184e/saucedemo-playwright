@@ -2,3 +2,9 @@
 name: refactor-values
 description: Use before changing an existing enum member's value or key under enums/**. Not for adding a new enum or member (see `enums`) 
 ---
+
+# Refactor Values
+
+## Critical
+
+- **Before any edit, find all consumers.** Search the enum key (`Messages.LOGIN_ERROR`) and the raw string value (`'Invalid email or password'`) across the whole repository; a consumer that bypassed the enum does not follow it.
