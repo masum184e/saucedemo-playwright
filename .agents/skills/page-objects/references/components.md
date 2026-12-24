@@ -27,3 +27,22 @@ export class NotificationComponent {
 }
 ```
 
+## Composition
+
+The page object holds the component as a `readonly` field and creates it in the constructor. The field is not a locator, so a one-line JSDoc on it is allowed.
+
+```typescript
+import { Page } from '@playwright/test';
+import { NotificationComponent } from '../components/notification.component';
+
+export class DashboardPage {
+    /** Toast notifications shown on this page */
+    readonly notification: NotificationComponent;
+
+    constructor(private readonly page: Page) {
+        this.notification = new NotificationComponent(page);
+    }
+}
+```
+
+In a test: `await dashboardPage.notification.dismiss();`. Components are not registered as fixtures; they are reached through the page object that owns them.
