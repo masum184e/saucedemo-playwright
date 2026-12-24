@@ -10,3 +10,4 @@ description: Use when registering a page object as a fixture, adding a setup/tea
 - Tests receive page objects through fixtures. `new AppPage(page)` inside a spec is forbidden.
 - Spec files import `test` and `expect` from `fixtures/pom/test-options.ts`, never from `@playwright/test`.
 - Page-object fixtures live in `fixtures/pom/page-object-fixture.ts`, lifecycle fixtures in `fixtures/helper/helper-fixture.ts`, functions without a lifecycle in `helpers/` (`helpers`). No per-page fixture files.
+- Every fixture is typed in `FrameworkFixtures` or `HelperFixtures`.
