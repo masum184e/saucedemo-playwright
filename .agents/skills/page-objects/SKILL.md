@@ -30,12 +30,13 @@ description: Use when creating a page object or component under pages/**, adding
 
 ## Procedure
 
-1. Explore the page with `playwright-cli` per `selectors`; record each element's role, accessible name, label or test id, and the exact text of every feedback message.
-2. A message or route that has no enum member yet is added per `enums` before the class is written.
-3. Write the class from `references/class-pattern.md`: locators in priority order (`selectors`), feedback locators, action methods with explicit return types and JSDoc.
-4. A fragment used by more than one page becomes a component per `references/components.md`.
-5. Register: import the class, add it to `FrameworkFixtures`, add the fixture body, each shaped like the `appPage` entries in `fixtures/pom/page-object-fixture.ts`. No `mergeTests` change.
-6. Run `npm run lint`; write or update the spec per `test-standards` and run it.
+1. Run `ls pages/` to resolve `{area}`. File: `pages/{area}/<name>.page.ts`, or `pages/components/<name>.component.ts` for a fragment.
+2. Explore the page with `playwright-cli` per `selectors`; record each element's role, accessible name, label or test id, and the exact text of every feedback message.
+3. A message or route that has no enum member yet is added per `enums` before the class is written.
+4. Write the class from `references/class-pattern.md`: locators in priority order (`selectors`), feedback locators, action methods with explicit return types and JSDoc.
+5. A fragment used by more than one page becomes a component per `references/components.md`.
+6. Register: import the class, add it to `FrameworkFixtures`, add the fixture body, each shaped like the `appPage` entries in `fixtures/pom/page-object-fixture.ts`. No `mergeTests` change.
+7. Run `npm run lint`; write or update the spec per `test-standards` and run it.
 
 ## References
 - `references/class-pattern.md`: the full class with the three groups, one action method and one verification method.
