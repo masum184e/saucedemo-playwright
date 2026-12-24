@@ -65,3 +65,4 @@ export class ProfilePage {
     }
 }
 ```
+`Messages.PROFILE_SAVED`, `Messages.NAME_REQUIRED` and `AppRoutes.PROFILE` are illustrative; each is added to `enums/{area}/*` with text captured from the live app before the class uses it.
