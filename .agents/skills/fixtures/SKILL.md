@@ -27,3 +27,4 @@ description: Use when registering a page object as a fixture, adding a setup/tea
     None of the rows fit → ask.
 
     2. Page object: add the property to `FrameworkFixtures` and the body `async ({ page }, use) => { await use(new X(page)); }`, shaped like `appPage` in the real file. No `mergeTests` change.
+    3. Run `npx tsc --noEmit`, then the spec that consumes the fixture.
