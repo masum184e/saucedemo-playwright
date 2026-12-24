@@ -26,3 +26,4 @@ description: Use when creating or editing a spec file under tests/**, choosing a
     await page.waitForTimeout(1000);
     ```
 - Tests **must be independent**: no ordering, no shared mutable state. Setup goes in `test.beforeEach()` or a fixture.
+- Never commit explore-only or debug specs (`console.log(await page.content())`, probes).
