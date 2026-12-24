@@ -16,3 +16,5 @@ description: Use when creating or editing a spec file under tests/**, choosing a
     // WRONG
     test('should login', { tag: ['@smoke', '@e2e'] }, async () => {});
     ```
+- `@destructive` is the heaviest tag and always wins, but only for shared/global state (locale, permissions, roles, guest access, feature flags, global settings, shared seed data). A test that creates and removes only its own data keeps its importance tag.
+  
