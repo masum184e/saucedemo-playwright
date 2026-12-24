@@ -11,6 +11,15 @@ description: Use when the user wants a prompt template ("give me a prompt for X"
 - **Templates are starters.** The leaf skill in the row owns the rules; load it and follow it end to end instead of restating its rules in the prompt.
 - **Walk `references/verification-checklist.md` after generating**, also when routing skipped this skill and went straight to a leaf skill.
 
+## Procedure
+
+1. Match the request to one row and run its `ls`:
+
+    | Artifact                            | Template                               | Leaf skill                   | `ls` first                                           |
+    | ----------------------------------- | -------------------------------------- | ---------------------------- | ---------------------------------------------------- |
+    | Page object                         | `references/templates/page-objects.md` | `page-objects`               | `ls pages/`                                          |
+    | Component                           | `references/templates/components.md`   | `page-objects`               | none                                                 |
+    | Fixture                             | `references/templates/fixtures.md`     | `fixtures`, `helpers`        | none                                                 |
 
 ## References
 
