@@ -1,0 +1,5 @@
+---
+name: common-tasks
+description: Use when the user wants a prompt template ("give me a prompt for X", "how do I add a page object, test, factory, fixture or component") or the post-codegen verification checklist. 
+---
+
