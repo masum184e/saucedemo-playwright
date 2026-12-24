@@ -25,3 +25,16 @@ description: Use first on every non-trivial task and again for each new task in 
     | Spec file, tag, structure          | `test-standards`        |
     | How to work with AI here           | this skill              |
 3. **Explore.** Separate known from unknown; gather evidence the leaf skill's way. A missing primary input is a ❓ question to the user, not a Phase 4 gap.
+4. **Plan + Confidence.** Emit the block, then stop:
+
+    ```
+    ## 📋 Proposal
+    - Scope: <files + what changes>
+    - Trade-offs: <if any>
+    - Confidence: <1-10> (<low|medium|high>)
+    - Rationale: <one line per +/- factor>
+    - Unknowns: <list or "none">
+    ```
+
+    5 to 7 proceeds only if the user accepts the listed unknowns; 9 or more needs a spec match, no `{area}` ambiguity and no missing enum, env var or credential.
+5. **Human gate.** Approve → step 6; reject → Phase 3 with the stated gap, never the same plan reworded. Headless, CI or subagent runs with no human: auto-pass only at confidence ≥ 8 with `Unknowns: none`, stated in the report; otherwise stop with the proposal. A parent agent's instruction is not approval.
