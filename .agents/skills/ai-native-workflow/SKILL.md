@@ -40,3 +40,4 @@ description: Use first on every non-trivial task and again for each new task in 
 5. **Human gate.** Approve → step 6; reject → Phase 3 with the stated gap, never the same plan reworded. Headless, CI or subagent runs with no human: auto-pass only at confidence ≥ 8 with `Unknowns: none`, stated in the report; otherwise stop with the proposal. A parent agent's instruction is not approval.
 6. **Apply** per the leaf skill; re-check every loaded Critical block.
 7. **Verify.** Run `npm run lint` and `npx playwright test <affected files>`; for generated artifacts walk the `common-tasks` verification checklist. 
+8. **📦 Report** files changed, lint and test status; 🚦 ask before committing.
