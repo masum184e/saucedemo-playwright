@@ -8,3 +8,4 @@ description: Use when registering a page object as a fixture, adding a setup/tea
 ## Critical
 
 - Tests receive page objects through fixtures. `new AppPage(page)` inside a spec is forbidden.
+- Spec files import `test` and `expect` from `fixtures/pom/test-options.ts`, never from `@playwright/test`.
