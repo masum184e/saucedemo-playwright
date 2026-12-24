@@ -8,3 +8,4 @@ description: Use before changing an existing enum member's value or key under en
 ## Critical
 
 - **Before any edit, find all consumers.** Search the enum key (`Messages.LOGIN_ERROR`) and the raw string value (`'Invalid email or password'`) across the whole repository; a consumer that bypassed the enum does not follow it.
+- **Every consumer changes in the same commit** as the enum member or static entry; no state where the value moved and a consumer still holds the old one.
