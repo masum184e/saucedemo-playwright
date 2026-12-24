@@ -12,3 +12,16 @@ description: Use when registering a page object as a fixture, adding a setup/tea
 - Page-object fixtures live in `fixtures/pom/page-object-fixture.ts`, lifecycle fixtures in `fixtures/helper/helper-fixture.ts`, functions without a lifecycle in `helpers/` (`helpers`). No per-page fixture files.
 - Every fixture is typed in `FrameworkFixtures` or `HelperFixtures`.
 - A new fixture category gets its own `fixtures/<category>/<name>-fixture.ts` and is merged into `fixtures/pom/test-options.ts` with `mergeTests()`.
+
+## Procedure
+
+1. Classify the need. Existing fixtures are the type literals `FrameworkFixtures`, and `HelperFixtures`.
+
+    | Need                                                 | Home                                                 |
+    | ---------------------------------------------------- | ---------------------------------------------------- |
+    | Page object injected into tests                      | extend `fixtures/pom/page-object-fixture.ts`         |
+    | Recurring API setup/teardown with guaranteed cleanup | extend `fixtures/helper/helper-fixture.ts`           |
+    | Reusable function with no lifecycle                  | `helpers/` (`helpers`)                               |
+    | Something else that needs `page` or `request` via DI | new category: own file, merged with `mergeTests()`   |
+
+    None of the rows fit → ask.
