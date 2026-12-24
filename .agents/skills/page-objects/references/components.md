@@ -46,3 +46,7 @@ export class DashboardPage {
 ```
 
 In a test: `await dashboardPage.notification.dismiss();`. Components are not registered as fixtures; they are reached through the page object that owns them.
+
+## Splitting a large page object
+
+A page object that covers several flows (a settings screen with profile, billing and security tabs) is split by flow (`SettingsProfilePage`, `SettingsBillingPage`), each registered as its own fixture. Fragments repeated across the split pages become components. One class per screen's worth of interactions.
