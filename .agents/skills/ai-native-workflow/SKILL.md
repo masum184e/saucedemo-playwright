@@ -9,3 +9,18 @@ description: Use first on every non-trivial task and again for each new task in 
 
 - **Ask, don't invent.** Folder names, paths, env-var names, enum values, credentials and messages come from `ls`, `grep`, `playwright-cli`, the OpenAPI document or the user.
 - **Refuse placeholders.** Guessed selectors, unverified message strings, made-up enum values, secret-shaped strings and `TODO` skeletons are placeholders; re-explore or ask.
+
+## Procedure
+
+1. **Classify** as codegen, edit, refactor, debug, explore or config.
+2. **Route** with the table; the leaf skill chains onward through its own `see` pointers. No match → ask.
+
+    | Intent                             | First skill             |
+    | ---------------------------------- | ----------------------- |
+    | Page object, component             | `page-objects`          |
+    | Prompt template, "how do I add Y?" | `common-tasks`          |
+    | Helper, helper fixture             | `helpers` or `fixtures` |
+    | Env var, config, utility URL       | `config`                |
+    | Enum, endpoint path, message       | `enums`                 |
+    | Spec file, tag, structure          | `test-standards`        |
+    | How to work with AI here           | this skill              |
