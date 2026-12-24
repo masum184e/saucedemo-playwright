@@ -24,3 +24,4 @@ description: Use first on every non-trivial task and again for each new task in 
     | Enum, endpoint path, message       | `enums`                 |
     | Spec file, tag, structure          | `test-standards`        |
     | How to work with AI here           | this skill              |
+3. **Explore.** Separate known from unknown; gather evidence the leaf skill's way. A missing primary input is a ❓ question to the user, not a Phase 4 gap.
