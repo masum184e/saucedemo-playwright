@@ -22,6 +22,7 @@ description: Use when the user wants a prompt template ("give me a prompt for X"
     | Fixture                             | `references/templates/fixtures.md`     | `fixtures`, `helpers`        | none                                                 |
 
 2. Open the template, copy the block, replace every `[PLACEHOLDER]` and `{area}`; none may remain.
+3. Load the leaf skill; generate per its Critical block and Procedure.
 
 ## References
 
