@@ -27,3 +27,4 @@ description: Use when creating or editing a spec file under tests/**, choosing a
     ```
 - Tests **must be independent**: no ordering, no shared mutable state. Setup goes in `test.beforeEach()` or a fixture.
 - Never commit explore-only or debug specs (`console.log(await page.content())`, probes).
+- After adding or modifying a spec, run `npx playwright test <file>` and **confirm zero failures** before reporting done.
