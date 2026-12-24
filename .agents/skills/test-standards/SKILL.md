@@ -17,4 +17,11 @@ description: Use when creating or editing a spec file under tests/**, choosing a
     test('should login', { tag: ['@smoke', '@e2e'] }, async () => {});
     ```
 - `@destructive` is the heaviest tag and always wins, but only for shared/global state (locale, permissions, roles, guest access, feature flags, global settings, shared seed data). A test that creates and removes only its own data keeps its importance tag.
-  
+- Web-first assertions only: `await expect(locator).toBeVisible()`, `.toHaveText()`, `.toHaveCount()`. Never `page.waitForTimeout()`.
+
+    ```typescript
+    // CORRECT
+    await expect(appPage.username).toBeVisible();
+    // WRONG
+    await page.waitForTimeout(1000);
+    ```
