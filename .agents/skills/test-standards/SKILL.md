@@ -8,3 +8,11 @@ description: Use when creating or editing a spec file under tests/**, choosing a
 ## Critical
 
 - Import `test` and `expect` from `fixtures/pom/test-options.ts`, never from `@playwright/test`.
+- Each test has **exactly one** tag from `@smoke`, `@sanity`, `@regression`, `@e2e`, `@destructive`. Never `@functional`, never a tag array, never a tag on `test.describe()`.
+
+    ```typescript
+    // CORRECT
+    test('should login', { tag: '@smoke' }, async ({ appPage }) => {});
+    // WRONG
+    test('should login', { tag: ['@smoke', '@e2e'] }, async () => {});
+    ```
