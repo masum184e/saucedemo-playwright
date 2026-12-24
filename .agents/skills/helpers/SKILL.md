@@ -29,3 +29,4 @@ description: Use when adding a reusable plain function under helpers/**, wiring 
 ## Procedure
 
 1. Classify: no lifecycle → helper; setup → `use()` → teardown → `fixtures`; locators and interactions on a page → `page-objects`; one API call in one test → `apiRequest` inline; happy-path data → `data-strategy`. `ls helpers/` resolves `{area}`.
+2. Pick the file: `helpers/{area}/<domain>.ts` for app logic, `helpers/util/util.ts` for a generic utility.
