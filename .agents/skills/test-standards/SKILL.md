@@ -29,6 +29,10 @@ description: Use when creating or editing a spec file under tests/**, choosing a
 - Never commit explore-only or debug specs (`console.log(await page.content())`, probes).
 - After adding or modifying a spec, run `npx playwright test <file>` and **confirm zero failures** before reporting done.
 
+## Procedure
+
+1. Classify: functional (`tests/{area}/functional/`), E2E (`tests/{area}/e2e/`) or setup (`tests/{area}/*.setup.ts`). Run `ls tests/` to resolve `{area}`.
+
 ## References
 
 - `references/spec-patterns.md`: skeletons for a functional, data-driven, E2E and setup spec.
