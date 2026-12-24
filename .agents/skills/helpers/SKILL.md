@@ -25,3 +25,7 @@ description: Use when adding a reusable plain function under helpers/**, wiring 
     ```
 - URLs, credentials and tokens come from `process.env.*` (`config`); endpoint and storage-state paths from `enums/{area}/*` (`enums`); never a literal.
 - `process.env` is written only by the auth bootstrap in `helpers/{area}/createStorageState.ts`; every other helper returns its result through its signature.
+
+## Procedure
+
+1. Classify: no lifecycle → helper; setup → `use()` → teardown → `fixtures`; locators and interactions on a page → `page-objects`; one API call in one test → `apiRequest` inline; happy-path data → `data-strategy`. `ls helpers/` resolves `{area}`.
