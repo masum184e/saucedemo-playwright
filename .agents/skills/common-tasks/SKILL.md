@@ -8,6 +8,7 @@ description: Use when the user wants a prompt template ("give me a prompt for X"
 ## Critical
 
 - **Resolve `{area}` before filling any template.** Run the row's `ls` and substitute the real folder name; never guess it.
+- **Templates are starters.** The leaf skill in the row owns the rules; load it and follow it end to end instead of restating its rules in the prompt.
 
 ## References
 
