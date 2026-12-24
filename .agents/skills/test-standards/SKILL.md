@@ -25,3 +25,4 @@ description: Use when creating or editing a spec file under tests/**, choosing a
     // WRONG
     await page.waitForTimeout(1000);
     ```
+- Tests **must be independent**: no ordering, no shared mutable state. Setup goes in `test.beforeEach()` or a fixture.
