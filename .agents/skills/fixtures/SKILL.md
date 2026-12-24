@@ -25,3 +25,5 @@ description: Use when registering a page object as a fixture, adding a setup/tea
     | Something else that needs `page` or `request` via DI | new category: own file, merged with `mergeTests()`   |
 
     None of the rows fit → ask.
+
+    2. Page object: add the property to `FrameworkFixtures` and the body `async ({ page }, use) => { await use(new X(page)); }`, shaped like `appPage` in the real file. No `mergeTests` change.
