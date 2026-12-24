@@ -8,3 +8,7 @@ description: Use when the user wants a prompt template ("give me a prompt for X"
 ## Critical
 
 - **Resolve `{area}` before filling any template.** Run the row's `ls` and substitute the real folder name; never guess it.
+
+## References
+
+- `references/templates/components.md`: reusable component.
