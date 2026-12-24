@@ -21,6 +21,8 @@ description: Use when the user wants a prompt template ("give me a prompt for X"
     | Component                           | `references/templates/components.md`   | `page-objects`               | none                                                 |
     | Fixture                             | `references/templates/fixtures.md`     | `fixtures`, `helpers`        | none                                                 |
 
+2. Open the template, copy the block, replace every `[PLACEHOLDER]` and `{area}`; none may remain.
+
 ## References
 
 - `references/verification-checklist.md`: after every generated artifact.
