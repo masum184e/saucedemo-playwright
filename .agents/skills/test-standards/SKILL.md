@@ -30,4 +30,6 @@ description: Use when creating or editing a spec file under tests/**, choosing a
 - After adding or modifying a spec, run `npx playwright test <file>` and **confirm zero failures** before reporting done.
 
 ## References
+
+- `references/spec-patterns.md`: skeletons for a functional, data-driven, E2E and setup spec.
 - `references/tags.md`: what each tag covers, how each suite runs, the three tagging mistakes.
