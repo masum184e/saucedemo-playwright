@@ -33,6 +33,8 @@ description: Use when creating or editing a spec file under tests/**, choosing a
 
 1. Classify: functional (`tests/{area}/functional/`), E2E (`tests/{area}/e2e/`) or setup (`tests/{area}/*.setup.ts`). Run `ls tests/` to resolve `{area}`.
 2. Tag the test; when unsure which importance tag applies, read `references/tags.md`.
+3. Run `npx playwright test <file>` and `npm run lint`.
+
 
 ## References
 
