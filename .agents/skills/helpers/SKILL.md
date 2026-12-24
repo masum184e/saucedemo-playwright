@@ -24,3 +24,4 @@ description: Use when adding a reusable plain function under helpers/**, wiring 
     export const formatDate = (value) => new Date(value).toLocaleDateString();
     ```
 - URLs, credentials and tokens come from `process.env.*` (`config`); endpoint and storage-state paths from `enums/{area}/*` (`enums`); never a literal.
+- `process.env` is written only by the auth bootstrap in `helpers/{area}/createStorageState.ts`; every other helper returns its result through its signature.
