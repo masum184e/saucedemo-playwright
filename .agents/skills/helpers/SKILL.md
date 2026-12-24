@@ -23,3 +23,4 @@ description: Use when adding a reusable plain function under helpers/**, wiring 
     // WRONG
     export const formatDate = (value) => new Date(value).toLocaleDateString();
     ```
+- URLs, credentials and tokens come from `process.env.*` (`config`); endpoint and storage-state paths from `enums/{area}/*` (`enums`); never a literal.
