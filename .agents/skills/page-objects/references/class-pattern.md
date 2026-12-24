@@ -66,3 +66,5 @@ export class ProfilePage {
 }
 ```
 `Messages.PROFILE_SAVED`, `Messages.NAME_REQUIRED` and `AppRoutes.PROFILE` are illustrative; each is added to `enums/{area}/*` with text captured from the live app before the class uses it.
+
+An action method that must wait for a request does so with `this.page.waitForResponse((r) => r.url().includes(ApiEndpoints.PROFILE))`. An action whose input can be rejected client-side sends no request, so it does not wait; the caller asserts the outcome with a web-first assertion.
