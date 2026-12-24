@@ -11,3 +11,4 @@ description: Use when registering a page object as a fixture, adding a setup/tea
 - Spec files import `test` and `expect` from `fixtures/pom/test-options.ts`, never from `@playwright/test`.
 - Page-object fixtures live in `fixtures/pom/page-object-fixture.ts`, lifecycle fixtures in `fixtures/helper/helper-fixture.ts`, functions without a lifecycle in `helpers/` (`helpers`). No per-page fixture files.
 - Every fixture is typed in `FrameworkFixtures` or `HelperFixtures`.
+- A new fixture category gets its own `fixtures/<category>/<name>-fixture.ts` and is merged into `fixtures/pom/test-options.ts` with `mergeTests()`.
