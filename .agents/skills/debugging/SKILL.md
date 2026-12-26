@@ -13,3 +13,19 @@ description: Use when a Playwright test fails, flakes or times out or when CI is
 - **Never ship a fix you could not reproduce** locally or from the CI artifacts.
 - **Traces exist only after a retry.** `trace: 'on-first-retry'` with `retries: 0` locally means no trace; run with `--trace on` or use UI Mode.
 - **Unresolved flakes**: investigate, propose quarantine for human approval (`references/quarantine.md`).
+
+## Procedure
+
+1. Read the failure output in full.
+2. Classify with the table; the next step names the tool and owning skill.
+
+    | Symptom                                                       | Likely cause                                                    | Next step                                                                                                  |
+    | ------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+    | `locator.click ... Timeout`, or "not attached to the DOM"     | wrong locator, disabled element, action raced a navigation      | trace or UI Mode at the failing action; fix the getter (`selectors`) or the action's wait (`page-objects`) |
+    | `expect(locator).toBeVisible() ... Timeout`                   | element not visible, wrong locator, race with navigation        | UI Mode snapshot before the assertion; fix the locator or the preceding action                             |
+    | `page.goto ... Timeout`                                       | wrong `APP_URL`, env file not loaded, app down                  | `curl` the URL, `ls env/`; `config`                                                                        |
+    | `strict mode violation ... resolved to N elements`            | selector too loose                                              | `selectors`: `{ exact: true }` or scope to a parent                                                        |
+    | `Expected: "X" / Received: "Y"`                               | page state, data or an enum value drifted                       | compare on the live app; a `Messages.*` drift → `refactor-values`                                          |
+    | `ENOENT ... appStorageState.json`                             | the `setup-ui` project did not run or failed                    | `npx playwright test --project setup-ui`; check `env/.env.dev`                                             |
+    | `appPage is undefined`, `cannot read property of undefined`   | fixture not registered, `test` imported from `@playwright/test` | `fixtures`; `npm run lint`                                                                                 |
+    | green alone, red in the suite                                 | shared state between tests, missing `resetStorageState`         | `test-standards` (independence)                                                                            |
