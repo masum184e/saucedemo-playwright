@@ -29,3 +29,5 @@ description: Use when a Playwright test fails, flakes or times out or when CI is
     | `ENOENT ... appStorageState.json`                             | the `setup-ui` project did not run or failed                    | `npx playwright test --project setup-ui`; check `env/.env.dev`                                             |
     | `appPage is undefined`, `cannot read property of undefined`   | fixture not registered, `test` imported from `@playwright/test` | `fixtures`; `npm run lint`                                                                                 |
     | green alone, red in the suite                                 | shared state between tests, missing `resetStorageState`         | `test-standards` (independence)                                                                            |
+
+3. Reproduce: `npx playwright test <file> --workers=1 --retries=0`, `--grep "<title>"` to narrow.
