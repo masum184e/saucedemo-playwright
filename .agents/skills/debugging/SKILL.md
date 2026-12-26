@@ -12,4 +12,4 @@ description: Use when a Playwright test fails, flakes or times out or when CI is
 - **Never add `page.waitForTimeout(...)` for timing.** Use a web-first assertion or `page.waitForResponse(...)` in the page-object action.
 - **Never ship a fix you could not reproduce** locally or from the CI artifacts.
 - **Traces exist only after a retry.** `trace: 'on-first-retry'` with `retries: 0` locally means no trace; run with `--trace on` or use UI Mode.
-- **Unresolved flakes**: investigate, propose quarantine for human approval.
+- **Unresolved flakes**: investigate, propose quarantine for human approval (`references/quarantine.md`).
