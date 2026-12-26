@@ -31,3 +31,4 @@ description: Use when a Playwright test fails, flakes or times out or when CI is
     | green alone, red in the suite                                 | shared state between tests, missing `resetStorageState`         | `test-standards` (independence)                                                                            |
 
 3. Reproduce: `npx playwright test <file> --workers=1 --retries=0`, `--grep "<title>"` to narrow.
+4. Fix at the root cause in the file the table names, not by patching the spec.
