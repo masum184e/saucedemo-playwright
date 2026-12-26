@@ -17,7 +17,7 @@ description: Use when adding or extending a constant
     // WRONG
     export const API_ENDPOINTS = { login: '/users/Login' } as const;
     ```
-- Any app-defined string used in more than one place (endpoint path, UI message, role, route, storage-state path) lives in an enum and is imported; `ApiEndpoints` members are the only source of endpoint paths.
+- Any app-defined string used in more than one place (endpoint path, UI message, role, route, storage-state path) lives in an enum and is imported;
 - App-specific enums in `enums/{area}/*.ts`, cross-app constants in `enums/util/*.ts`; extend an existing enum before creating a file, never a new top-level folder.
 - Every enum declaration carries a JSDoc line naming what it groups.
 
@@ -28,7 +28,7 @@ description: Use when adding or extending a constant
 
     | Value                                    | Home                                                                                            |
     | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
-    | Endpoint path, route, storage-state path | `enums/{area}/*` (`ApiEndpoints`, `AppRoutes`, `StorageStatePaths` in `enums/app/app.ts`)       |
+    | Endpoint path, route, storage-state path | `enums/{area}/*` (`AppRoutes`, `StorageStatePaths` in `enums/app/app.ts`)       |
     | UI message (error, success, validation)  | `enums/{area}/*` (`Messages`), text captured live                                               |
     | Role or permission name                  | `enums/util/*` (`Roles` in `enums/util/roles.ts`)                                               |
     | HTTP status code in an assertion         | inline literal, `expect(status).toBe(200)`: the sanctioned carve-out from the magic-number rule |
@@ -37,4 +37,4 @@ description: Use when adding or extending a constant
 
 ## References
 
-- None. The live instances are `enums/app/app.ts` (`Messages`, `AppRoutes`, `ApiEndpoints`, `StorageStatePaths`) and `enums/util/roles.ts` (`Roles`).
+- None. The live instances are `enums/app/app.ts` (`Messages`, `AppRoutes`, `StorageStatePaths`) and `enums/util/roles.ts` (`Roles`).

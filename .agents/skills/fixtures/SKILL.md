@@ -20,7 +20,6 @@ description: Use when registering a page object as a fixture, adding a setup/tea
     | Need                                                 | Home                                                 |
     | ---------------------------------------------------- | ---------------------------------------------------- |
     | Page object injected into tests                      | extend `fixtures/pom/page-object-fixture.ts`         |
-    | Recurring API setup/teardown with guaranteed cleanup | extend `fixtures/helper/helper-fixture.ts`           |
     | Reusable function with no lifecycle                  | `helpers/` (`helpers`)                               |
     | Something else that needs `page` or `request` via DI | new category: own file, merged with `mergeTests()`   |
 

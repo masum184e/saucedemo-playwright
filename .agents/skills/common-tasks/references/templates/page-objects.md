@@ -37,15 +37,3 @@ Add these locators to [PAGE NAME]:
 
 Follow the existing getter pattern and the selectors skill's priority order.
 ```
-
-## Add an action method
-
-```
-Add an action method to [PAGE NAME]:
-- name: [methodName]
-- purpose: [what it does]
-- parameters: [list]
-- waits for: [API response or element state]
-
-Explicit return type and JSDoc with @param and @returns, per the page-objects skill.
-```
