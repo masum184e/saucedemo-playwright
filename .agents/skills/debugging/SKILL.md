@@ -32,3 +32,4 @@ description: Use when a Playwright test fails, flakes or times out or when CI is
 
 3. Reproduce: `npx playwright test <file> --workers=1 --retries=0`, `--grep "<title>"` to narrow.
 4. Fix at the root cause in the file the table names, not by patching the spec.
+5. Re-run the file (5× for a flake), then `npm run lint`; remove `test.only` and instrumentation.
