@@ -8,3 +8,4 @@ description: Use when a Playwright test fails, flakes or times out or when CI is
 ## Critical
 
 - **Read the failure output before touching code or env.** None given: ❓ ask, or run the spec once. Missing env file or credential: ⛔ plus ❓, never invented.
+- **Never suppress a failure.** No `test.skip` without `// FIXME: <ticket-url>` (`pending <the bug>` until filed) or an approved quarantine, no loosened assertion or schema, no timeout bump, no `try/catch` around `expect`. 
