@@ -13,6 +13,7 @@ description: Use when adding an environment variable, a config property, an envi
   // WRONG
   baseUrl: 'https://api.example.com',
   ```
+- Endpoint paths, routes and storage-state paths are enums (`enums`), never config properties or env vars.
 - Every env var the scaffold reads is declared in `.env.example` with a safe placeholder (no real domain, token or password); 
 - A config property exists only for a URL or infrastructure setting worth a documented surface: app values in `config/app.ts`, utility services in `config/util/util.ts`, each with a JSDoc line naming its env var; credentials stay env-only.
 - Only `.env.example` is tracked; a real env file is never committed.
