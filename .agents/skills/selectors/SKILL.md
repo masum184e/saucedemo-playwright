@@ -30,7 +30,7 @@ description: Use when choosing a locator for an element, writing or reviewing lo
 ## Procedure
 
 1. Read the URL: `grep '^APP_URL' env/.env.${ENVIRONMENT:-dev}`. No env file → ask the human for the URL.
-2. `playwright-cli open <APP_URL>`, then `playwright-cli snapshot`; commands in `playwright-cli`.
+2. `playwright-cli open <APP_URL>`, then `playwright-cli snapshot`; commands in `playwright-cli`. Explore in the auth state the spec will run in: the `chromium` project starts signed in, so sign in through the login page first unless the spec calls `resetStorageState()`. The page fails to load or needs auth → stop per `references/exploration-workflow.md`.
 3. Walk the feature as a user: snapshot, act, snapshot. Trigger each form submit and CRUD action. Record every element's role, accessible name, label, placeholder or test id, and the exact text of every message.
 4. List the paths the page must support (happy, validation, error, edge); each path names the feedback locator that proves it.
 5. Choose each locator by the priority order(`references/locator-choice.md`), add the feedback locators(`references/feedback-selectors.md`), and write them into the page objects.
