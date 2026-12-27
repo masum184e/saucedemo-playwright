@@ -21,3 +21,11 @@ playwright-cli snapshot
 - Dynamic content: modals, expanded sections, rows added after an action.
 
 Submit each form with valid and with invalid input and run each CRUD action, so the real success, error and validation messages render. Copy the text exactly; it becomes an enum member (`enums`).
+
+## When the page fails to load or needs auth
+
+1. Stop. Do not guess selectors and do not write placeholder locators.
+2. Tell the human the exact state: "The application at `<URL>` returned [error / login page / blank screen]. I need [credentials / a different URL / a storage state] before I can continue."
+3. Wait for the remediation, re-open the page, confirm it renders, then continue.
+
+A redirect to the login page is a loaded page when the login page is the one under test.
