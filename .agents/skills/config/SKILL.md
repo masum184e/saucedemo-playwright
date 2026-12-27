@@ -1,7 +1,8 @@
 ---
 name: config
 description: Use when adding an environment variable, a config property, an environment file or a utility-service URL, or when a test, fixture or helper needs APP_URL,  APP_EMAIL, APP_PASSWORD or UTILITY_URL. Not for endpoint paths and routes (see `enums`).
-------
+---
+
 # Configuration
 
 ## Critical
@@ -29,3 +30,7 @@ description: Use when adding an environment variable, a config property, an envi
 2. Add the key to `.env.example` under its comment group, then to the local `.env.<name>` file.
 3. For a URL or infrastructure setting, add the property to `config/app.ts` or `config/util/util.ts` with its JSDoc line.
 4. Run with `ENVIRONMENT=<name> npx playwright test <file>`; a missing env file loads nothing and leaves every value `undefined`, so confirm the value before blaming the test.
+
+## References
+
+- None. The live instances are `env/.env.example`, `config/app.ts` (`appConfig`), `config/util/util.ts` (`utilityConfig`) and the `dotenv` block at the top of `playwright.config.ts`.
