@@ -25,7 +25,7 @@ description: Use when adding or extending an enum under enums/**(endpoint path, 
 
 ## Procedure
 
-1. Classify the value; `ls enums/` resolves `{area}`. URLs and credentials go to `config`, curated test inputs to `data-strategy`, Playwright tuning to `playwright.config.ts`.
+1. Classify the value; `ls enums/` resolves `{area}`. URLs and credentials go to `config`, Playwright tuning to `playwright.config.ts`.
 
     | Value                                    | Home                                                                                            |
     | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
