@@ -1,6 +1,6 @@
 ---
 name: enums
-description: Use when adding or extending a constant
+description: Use when adding or extending an enum under enums/**(endpoint path, UI message, role, route, storage-state path) or deciding whether a repeated string is an enum at all. Not for URLs and credentials (see `config`) or changing an existing member (see `refactor-values`).
 ---
 
 # Enums
