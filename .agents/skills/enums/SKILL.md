@@ -20,7 +20,7 @@ description: Use when adding or extending an enum under enums/**(endpoint path, 
 - Any app-defined string used in more than one place (endpoint path, UI message, role, route, storage-state path) lives in an enum and is imported;
 - App-specific enums in `enums/{area}/*.ts`, cross-app constants in `enums/util/*.ts`; extend an existing enum before creating a file, never a new top-level folder.
 - Every enum declaration carries a JSDoc line naming what it groups.
-
+- A UI message value is captured from the live app with `playwright-cli`, never guessed; app unreachable: stop and tell the human.
 
 ## Procedure
 
@@ -33,7 +33,8 @@ description: Use when adding or extending an enum under enums/**(endpoint path, 
     | Role or permission name                  | `enums/util/*` (`Roles` in `enums/util/roles.ts`)                                               |
     | HTTP status code in an assertion         | inline literal, `expect(status).toBe(200)`: the sanctioned carve-out from the magic-number rule |
 2. Extend the enum that already groups the value; a new domain gets `enums/{area}/<domain>.ts` with its own JSDoc line.
-3. Run `npx tsc --noEmit`, `npm run lint` and the consuming tests.
+3. UI text: open the page with `playwright-cli`, trigger the state, copy the rendered string into the value.
+4. Run `npx tsc --noEmit`, `npm run lint` and the consuming tests.
 
 ## References
 
