@@ -9,6 +9,10 @@ playwright-cli click <ref>
 playwright-cli snapshot
 ```
 
+## Auth state
+
+`playwright-cli open` starts signed out. The `chromium` project loads the storage state from `tests/{area}/*.setup.ts`, so a spec runs signed in unless it calls `resetStorageState()` (`test-standards`). Pages that render differently for a signed-in user (pre-filled or hidden fields, extra menu items) are explored in the state the spec will use: sign in through the login page with `playwright-cli` first, or explore signed out and call `resetStorageState()` in the spec.
+
 ## What to observe at each state
 
 - Forms: inputs, labels, placeholders, dropdowns, checkboxes, radios.
