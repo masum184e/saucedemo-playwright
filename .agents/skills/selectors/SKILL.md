@@ -1,6 +1,6 @@
 ---
 name: selectors
-description: Use when choosing a locator for an element, writing or reviewing locators in a page object, or exploring the live app before any UI code.
+description: Use when choosing a locator for an element, writing or reviewing locators in a page object, or exploring the live app before any UI code. Not for the page-object class shape or registration (see `page-objects`) or for the CLI commands themselves (see `playwright-cli`).
 ---
 
 # Selectors
