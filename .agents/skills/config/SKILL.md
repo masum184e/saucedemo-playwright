@@ -1,6 +1,6 @@
 ---
 name: config
-description: Use when adding an environment variable
+description: Use when adding an environment variable, a config property, an environment file or a utility-service URL, or when a test, fixture or helper needs APP_URL,  APP_EMAIL, APP_PASSWORD or UTILITY_URL. Not for endpoint paths and routes (see `enums`).
 ------
 # Configuration
 
