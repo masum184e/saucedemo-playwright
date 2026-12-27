@@ -1,6 +1,6 @@
 ---
 name: page-objects
-description: Use when creating a page object or component under pages/**, adding locators or action methods to one, or registering it as a fixture. 
+description: Use when creating a page object or component under pages/**, adding locators or action methods to one, or registering it as a fixture. Not for choosing a selector or the exploration workflow (see `selectors`) or for fixture internals (see `fixtures`).
 ---
 
 # Page Objects
