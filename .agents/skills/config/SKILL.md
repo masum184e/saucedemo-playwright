@@ -24,6 +24,7 @@ description: Use when adding an environment variable, a config property, an envi
 1. Classify the value:
    - URL or infrastructure setting → env var (plus a config property).
    - Credential → env var only.
+   - path or message → `enums`;
    - Timeout, retries, workers → `playwright.config.ts`.
 2. Add the key to `.env.example` under its comment group, then to the local `.env.<name>` file.
 3. For a URL or infrastructure setting, add the property to `config/app.ts` or `config/util/util.ts` with its JSDoc line.
